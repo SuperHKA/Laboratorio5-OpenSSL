@@ -1,83 +1,152 @@
+# Documentación del Laboratorio: Seguridad en PHP con OpenSSL
 
-## ![Seguridad](https://img.shields.io/badge/Código-Seguro-green?style=flat&logo=github&logoColor=white) Seguridad con OpenSSL en PHP
-OpenSSL es una biblioteca criptográfica que permite una implementación de código abierto de los protocolos de seguridad de la capa de transporte (TLS) y capa de sockets seguros (SSL). Proporciona funciones para generar claves privadas, administrar certificados y equipar aplicaciones cliente con cifrado y descifrado.
+## Introducción
 
-## 🌐 Tecnologías utilizadas  
+En este laboratorio se trabajó con la biblioteca OpenSSL en PHP para implementar funciones criptográficas básicas. Se realizaron pruebas relacionadas con generación de llaves, firma digital, verificación y cifrado de información utilizando scripts proporcionados previamente.
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) 
-![Apache](https://img.shields.io/badge/Apache-D22128?style=for-the-badge&logo=apache&logoColor=white) 
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white) 
-![XAMPP](https://img.shields.io/badge/XAMPP-F37623?style=for-the-badge&logo=xampp&logoColor=white) 
-![WampServer](https://img.shields.io/badge/WampServer-FF0040?style=for-the-badge&logo=windows&logoColor=white)
+## Objetivo
 
+Aplicar funciones criptográficas mediante OpenSSL en PHP para comprender el funcionamiento de procesos de seguridad como cifrado y firma digital.
 
+## Metodología
 
-### Los Algoritmos de Generación de clave más utlilizados y soportados son RSA, DSA y ECDSA
-Los algoritmos de generación de clave más utilizados y soportados son RSA, DSA y ECDSA.
+1. Verificación de la extensión OpenSSL en PHP.
+2. Ejecución de los scripts proporcionados.
+3. Validación de resultados generados por cada función.
+4. Captura de evidencias de ejecución.
+5. Documentación técnica de las funciones utilizadas.
 
-### Aplicaciones de OpenSSL en Ciberseguridad 
-OpenSSL se utiliza ampliamente en el campo de la ciberseguridad para una amplia gama de aplicaciones, entre las que se incluyen:
+---
 
-1. Seguridad del servidor web: OpenSSL se utiliza comúnmente para habilitar HTTPS (HTTP sobre SSL/TLS) en servidores web, proporcionando cifrado y autenticación para una comunicación segura entre clientes y servidores.<br>
+# Documentación de Funciones
 
-2. Seguridad del correo electrónico: OpenSSL se utiliza para proteger las comunicaciones de correo electrónico, permitiendo el uso de S/MIME (Secure/Multipurpose Internet Mail Extensions) y PGP (Pretty Good Privacy) para el cifrado de correo electrónico y firmas digitales.
+## 1. firma7
 
+Captura de pantalla y funcionamiento![C](Images/image2.png)
 
+### Propósito
 
-### Configuración
-1. Instalar en la raíz C.(Evitar espacios en blanco)
-2. En la  versión de Xampp, verificar que tenga habilitada la extensión de extension=openssl
-   El php.ini deben abrirlo con WordPad o Bloc de Notas y buscar la línea ;extension=openssl --> si tiene ";" eliminarlo y bajar los servicios y luego levantarlos  
-3. Bajar la Versión Exe.
-4. En algunos ejemlos deben asegurarse de establecer la ruta dónde instalarón el OpenSSL --> openssl.cnf (Ubicación de OpenSSL en su PC)
-Ejemplo:
+Generar una firma digital utilizando una llave privada.
 
-```bash
-   $configArgs = array(
-    'config' => 'C:\OpenSSL-Win64\bin\cnf\openssl.cnf', //<-- esta ruta es necesaria si trabajas con XAMPP
-    'private_key_bits' => 2048,
-    'private_key_type' => OPENSSL_KEYTYPE_RSA ); 
-```
+### Parámetros
 
+* Mensaje original.
+* Llave privada.
+* Algoritmo de cifrado.
 
-### Ejecutar los siguienstes ejemplos
-1. Encriptacion.php
-2. FirmaMensaje.php
-3. Firma7.php
-4. FirmaOtra.php
+### Valor devuelto
 
-**Editor de Código :** 
-- Visual Estudio Code
+Firma digital generada en formato binario o codificado.
 
-## 🔢 Estadísticas
+### Explicación
 
- ![Creado](https://img.shields.io/badge/Creado-08--04--2025-blue)
-![GitHub watchers](https://img.shields.io/github/watchers/Salomon2514/EjemplosJson.svg?style=social)
-![Visitas](https://visitor-badge.laobi.icu/badge?page_id=Salomon2514.SeguridadOpenSSL)
+La función utiliza criptografía asimétrica para firmar un mensaje y garantizar autenticidad e integridad.
 
-## 📚 Cómo usar este repositorio
+---
 
-1. Descarga o clona el repositorio, ubica una carpeta en www -> para WampServer o htdocs  si es Xampp
-  ```bash
-   [https://github.com/Salomon2514/SeguridadOpenSSL.git]
-2. Para correrlos edita el URL de su navegador:  http://127.1.1.1/Carpeta/ o  http://localhost/Carpeta/
-```
+## 2. Firmaotra
 
-## 👨‍🏫 Autor
+Captura de pantalla y funcionamiento![C](Images/image3.png)
 
-**Irina Fong**  
-Docente de Programación  
-Universidad Tecnológica de Panamá  
+### Propósito
 
-📧 **Email:** irina.fong@utp.ac.pa  
-📧 **Email:** irinafong@gmail.com<br>
-🌐 **GitHub:**(https://github.com/Salomon2514)  
+Realizar una variante de firma digital utilizando OpenSSL.
 
+### Parámetros
 
-## 📖 Referencias
+* Texto a firmar.
+* Llave privada.
 
-- [https://www.youtube.com/watch?v=cBa87N_BZ4s&t=40s]
-- [https://slproweb.com/products/Win32OpenSSL.html]
+### Valor devuelto
 
+Cadena firmada digitalmente.
 
+### Explicación
 
+Se aplica una operación criptográfica de firma usando la clave privada del emisor para validar el origen del mensaje.
+
+---
+
+## 3. FirmaMensaje
+
+Captura de pantalla y funcionamiento![C](Images/image4.png)
+
+### Propósito
+
+Firmar y verificar mensajes digitales.
+
+### Parámetros
+
+* Mensaje.
+* Llave privada.
+* Llave pública.
+
+### Valor devuelto
+
+Resultado de validación de la firma.
+
+### Explicación
+
+El mensaje es firmado con la llave privada y posteriormente validado con la llave pública correspondiente.
+
+---
+
+## 4. Encriptación.php
+
+Captura de pantalla y funcionamiento![C](Images/image1.png)
+
+### Propósito
+
+Cifrar y descifrar mensajes usando OpenSSL.
+
+### Parámetros
+
+* Texto original.
+* Clave secreta.
+* Vector de inicialización (IV).
+
+### Valor devuelto
+
+Texto cifrado y texto descifrado.
+
+### Explicación
+
+Se utiliza el algoritmo AES-128-CBC para proteger información mediante cifrado simétrico. El IV agrega seguridad adicional al proceso.
+
+---
+
+# Adicionado/Mejorado en Encriptacion.php
+
+Captura de pantalla y funcionamiento![C](Images/image1.png)
+
+## Descripción
+
+Se desarrolló un formulario web interactivo para cifrar y descifrar mensajes utilizando OpenSSL y AES-128-CBC.
+
+## Funcionalidades
+
+* Captura del mensaje y clave secreta.
+* Validación de campos.
+* Generación dinámica del IV.
+* Cifrado del mensaje.
+* Descifrado inmediato para comprobación.
+* Visualización del IV, texto cifrado y resultado descifrado.
+
+---
+
+# Dificultades Encontradas
+
+## Problema
+
+Algunos equipos no reconocían correctamente la ruta del archivo `openssl.cnf`.
+
+## Solución
+
+* Cambiar manualmente la ruta del parámetro `config`.
+* Utilizar rutas dinámicas compatibles con XAMPP/WampServer.
+
+---
+
+# Conclusión
+
+El laboratorio permitió comprender el uso de OpenSSL en PHP para implementar mecanismos básicos de seguridad informática. También ayudó a reforzar conceptos relacionados con cifrado, firmas digitales y protección de información en aplicaciones web.

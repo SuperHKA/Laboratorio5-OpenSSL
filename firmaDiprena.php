@@ -1,6 +1,12 @@
 <?PHP
 
 $firma = "";
+if (!isset($datos)) {
+	$datos = 'Datos de ejemplo para firma';
+}
+if (!isset($idCargoActual)) {
+	$idCargoActual = 0;
+}
 //si bien ya tengo cargado el string de la clave privada, lo voy a buscar a disco para verificar que el archivo private_key.pem haya sido correctamente generado:
 $privateKeyPem = file_get_contents('keys/private_key.pem');
 $publicKeyPem = file_get_contents('keys/public_key.pem');
@@ -15,7 +21,9 @@ if (!openssl_sign($datos, $firma, $resourcePrivateKey, OPENSSL_ALGO_SHA256)) {
 $archivo = 'keys/signature'.$idCargoActual.'.dat';
 
 file_put_contents($archivo, $firma);
-file_put_contents('../Bethel/'.$archivo, $firma);
+if (is_dir('../Bethel/keys')) {
+	file_put_contents('../Bethel/'.$archivo, $firma);
+}
 
 echo "la firma es:".$firma."<br>";
 
@@ -29,14 +37,16 @@ echo "la firma es:".$firma."<br>";
 					//echo "<br>";
 					//echo "<br>";
 					
-					$consulta1 = "UPDATE $tbCargo SET firma = '$archivo' WHERE $update_str";
-					
-	 				mysql_query($consulta1);
+					if (isset($tbCargo) && function_exists('mysql_query')) {
+						$consulta1 = "UPDATE $tbCargo SET firma = '$archivo' WHERE $update_str";
+	 					mysql_query($consulta1);
+
+						$consulta2 = "UPDATE tramitescargo SET firma = '$archivo' WHERE id ='$idCargoActual'";
+						mysql_query($consulta2);
+					}
 					//echo "update tramitescargo set firma = '$archivo' where id='$idCargoActual'";
 					//echo "<br>";
 					//echo "<br>";
-					$consulta2 = "UPDATE tramitescargo SET firma = '$archivo' WHERE id ='$idCargoActual'";
-					mysql_query($consulta2);
 	 	 
 
 // comprobar la firma

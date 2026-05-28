@@ -1,21 +1,29 @@
 <?PHP
 
- $privateKey = openssl_pkey_new(array(
-	    "config" => "C:\openssl\bin\openssl.cnf",	
-        'private_key_bits' => 2048,      // Tamaño de la llave
-        'private_key_type' => OPENSSL_KEYTYPE_RSA,
-    ));
-    // Guardar la llave privada en el archivo private.key. No compartir este archivo con nadie
-    openssl_pkey_export_to_file($privateKey, 'private.key' ,null,["config" => "C:\openssl\bin\openssl.cnf"]);
+$configPath = 'C:\\wamp64\\bin\\php\\php8.3.28\\extras\\ssl\\openssl.cnf';
+$config = array(
+    'config' => $configPath,
+    'private_key_bits' => 2048,
+    'private_key_type' => OPENSSL_KEYTYPE_RSA,
+);
 
-    // Generar la llave pública para la llave privada
-    $a_key = openssl_pkey_get_details($privateKey);
+$privateKey = openssl_pkey_new($config);
+if ($privateKey === false) {
+    die('Error al generar la llave privada: ' . openssl_error_string());
+}
 
-    // Guardar la llave pública en un archivo public.key.
-    // Envía este archivo a cualquiera que quiera enviarte datos encriptados
-    file_put_contents('public.key', $a_key['key']);
+// Guardar la llave privada en private.key. No compartir este archivo con nadie.
+if (!openssl_pkey_export_to_file($privateKey, 'private.key', null, $config)) {
+    die('Error al exportar la llave privada: ' . openssl_error_string());
+}
 
-    // Libera la llave privada
-    openssl_free_key($privateKey);
-	
-	?>
+// Generar la llave pública para la llave privada.
+$a_key = openssl_pkey_get_details($privateKey);
+if ($a_key === false || !isset($a_key['key'])) {
+    die('Error al obtener detalles de la llave pública: ' . openssl_error_string());
+}
+
+// Guardar la llave pública en public.key.
+file_put_contents('public.key', $a_key['key']);
+
+?>
